@@ -14,6 +14,9 @@ type ExperienceCanvasProps = {
   onReady: () => void;
 };
 
+const SCROLL_DISTANCE = 118;
+const PROJECT_SPACING = SCROLL_DISTANCE / 9;
+
 function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
   const target = useMemo(() => new THREE.Vector3(), []);
   const desired = useMemo(() => new THREE.Vector3(), []);
@@ -32,7 +35,7 @@ function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
     const pointerDrift = reducedMotion ? 0 : 1;
     const desiredX = Math.sin(progress * Math.PI * 4.3) * 0.55 + state.pointer.x * 0.22 * pointerDrift;
     const desiredY = Math.sin(progress * Math.PI * 2.2) * 0.22 + state.pointer.y * 0.12 * pointerDrift;
-    const desiredZ = 12 - progress * 100;
+    const desiredZ = 12 - progress * SCROLL_DISTANCE;
 
     desired.set(desiredX, desiredY, desiredZ);
     if (reducedMotion) {
@@ -62,7 +65,7 @@ function DustField({ reducedMotion }: { reducedMotion: boolean }) {
     for (let i = 0; i < count; i += 1) {
       positions[i * 3] = (random() - 0.5) * 42;
       positions[i * 3 + 1] = (random() - 0.5) * 18;
-      positions[i * 3 + 2] = 22 - random() * 132;
+      positions[i * 3 + 2] = 22 - random() * 155;
     }
 
     const next = new THREE.BufferGeometry();
@@ -81,7 +84,7 @@ function DustField({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <points ref={pointsRef} geometry={geometry} frustumCulled={false}>
       <pointsMaterial
-        color="#a8ff8e"
+        color="#b1e5f2"
         size={0.035}
         sizeAttenuation
         transparent
@@ -94,28 +97,28 @@ function DustField({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function EnvironmentalRails() {
-  const laneDepths = useMemo(() => Array.from({ length: 10 }, (_, index) => -8 - index * 10), []);
+  const laneDepths = useMemo(() => Array.from({ length: 12 }, (_, index) => -8 - index * 12), []);
 
   return (
     <group>
-      <gridHelper args={[220, 110, 0x24412a, 0x122017]} position={[0, -5.1, -43]} />
-      <mesh position={[-8.8, -4.98, -43]}>
-        <boxGeometry args={[0.025, 0.035, 128]} />
-        <meshBasicMaterial color="#254c2d" transparent opacity={0.34} />
+      <gridHelper args={[220, 110, 0x4b4a58, 0x343340]} position={[0, -5.1, -53]} />
+      <mesh position={[-8.8, -4.98, -53]}>
+        <boxGeometry args={[0.025, 0.035, 150]} />
+        <meshBasicMaterial color="#6c8790" transparent opacity={0.34} />
       </mesh>
-      <mesh position={[8.8, -4.98, -43]}>
-        <boxGeometry args={[0.025, 0.035, 128]} />
-        <meshBasicMaterial color="#254c2d" transparent opacity={0.34} />
+      <mesh position={[8.8, -4.98, -53]}>
+        <boxGeometry args={[0.025, 0.035, 150]} />
+        <meshBasicMaterial color="#6c8790" transparent opacity={0.34} />
       </mesh>
       {laneDepths.map((depth, index) => (
         <mesh key={depth} position={[0, 0, depth]} rotation={[0, 0, index % 2 === 0 ? 0 : Math.PI / 28]}>
           <torusGeometry args={[6.6 + (index % 3) * 0.3, 0.012, 5, 132]} />
-          <meshBasicMaterial color={index % 3 === 0 ? '#7fe77a' : '#2c6640'} transparent opacity={index % 3 === 0 ? 0.17 : 0.1} />
+          <meshBasicMaterial color={index % 3 === 0 ? '#b1e5f2' : '#7b8994'} transparent opacity={index % 3 === 0 ? 0.17 : 0.1} />
         </mesh>
       ))}
-      <mesh position={[0, 0, -48]}>
+      <mesh position={[0, 0, -58]}>
         <planeGeometry args={[220, 140]} />
-        <meshBasicMaterial color="#07100a" side={THREE.DoubleSide} transparent opacity={0.22} />
+        <meshBasicMaterial color="#272635" side={THREE.DoubleSide} transparent opacity={0.22} />
       </mesh>
     </group>
   );
@@ -137,8 +140,8 @@ function EntranceArtifact({ reducedMotion }: { reducedMotion: boolean }) {
         <mesh>
           <icosahedronGeometry args={[1.18, 1]} />
           <meshPhysicalMaterial
-            color="#8cff78"
-            emissive="#317f3a"
+            color="#b1e5f2"
+            emissive="#68858e"
             emissiveIntensity={0.42}
             metalness={0.42}
             roughness={0.22}
@@ -149,25 +152,25 @@ function EntranceArtifact({ reducedMotion }: { reducedMotion: boolean }) {
         </mesh>
         <mesh scale={0.62}>
           <icosahedronGeometry args={[1, 1]} />
-          <meshStandardMaterial color="#d4ffd0" emissive="#75e878" emissiveIntensity={1.25} roughness={0.25} metalness={0.18} />
+          <meshStandardMaterial color="#e8e9f3" emissive="#b1e5f2" emissiveIntensity={1.25} roughness={0.25} metalness={0.18} />
         </mesh>
         <mesh scale={0.16}>
           <sphereGeometry args={[1, 24, 24]} />
-          <meshBasicMaterial color="#f2ffe8" />
+          <meshBasicMaterial color="#e8e9f3" />
         </mesh>
       </group>
       <group ref={ringRef}>
         <mesh rotation={[0.52, 0.22, 0.18]}>
           <torusGeometry args={[1.82, 0.014, 8, 128]} />
-          <meshBasicMaterial color="#a5ff83" transparent opacity={0.68} />
+          <meshBasicMaterial color="#b1e5f2" transparent opacity={0.68} />
         </mesh>
         <mesh rotation={[-0.66, 0.46, -0.28]}>
           <torusGeometry args={[2.16, 0.008, 8, 128]} />
-          <meshBasicMaterial color="#56bb67" transparent opacity={0.43} />
+          <meshBasicMaterial color="#829aa2" transparent opacity={0.43} />
         </mesh>
       </group>
-      <pointLight color="#8eff75" intensity={9} distance={15} decay={2} />
-      <pointLight position={[-1.5, 1.2, 1]} color="#377c46" intensity={3} distance={10} />
+      <pointLight color="#b1e5f2" intensity={9} distance={15} decay={2} />
+      <pointLight position={[-1.5, 1.2, 1]} color="#a6a6a8" intensity={3} distance={10} />
     </group>
   );
 }
@@ -181,24 +184,24 @@ function ExitPortal({ reducedMotion }: { reducedMotion: boolean }) {
   });
 
   return (
-    <group ref={portalRef} position={[0, 0.05, -100]}>
+    <group ref={portalRef} position={[0, 0.05, -SCROLL_DISTANCE]}>
       <mesh>
         <torusGeometry args={[2.82, 0.09, 14, 140]} />
-        <meshStandardMaterial color="#8dff78" emissive="#55c95a" emissiveIntensity={1.8} metalness={0.2} roughness={0.28} />
+        <meshStandardMaterial color="#b1e5f2" emissive="#8bcddd" emissiveIntensity={1.8} metalness={0.2} roughness={0.28} />
       </mesh>
       <mesh rotation={[0, 0, Math.PI / 2]}>
         <torusGeometry args={[2.3, 0.018, 8, 128]} />
-        <meshBasicMaterial color="#d4ffd1" transparent opacity={0.72} />
+        <meshBasicMaterial color="#e8e9f3" transparent opacity={0.72} />
       </mesh>
       <mesh position={[0, 0, -0.09]}>
         <circleGeometry args={[2.12, 72]} />
-        <meshBasicMaterial color="#0b1d10" transparent opacity={0.78} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#2d2c3b" transparent opacity={0.78} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, 0, -0.18]}>
         <circleGeometry args={[1.65, 72]} />
-        <meshBasicMaterial color="#234c2b" transparent opacity={0.25} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#555461" transparent opacity={0.25} side={THREE.DoubleSide} />
       </mesh>
-      <pointLight color="#9eff75" intensity={18} distance={24} decay={2} />
+      <pointLight color="#b1e5f2" intensity={18} distance={24} decay={2} />
     </group>
   );
 }
@@ -223,7 +226,7 @@ function ProjectWindow({
   const mobileScale = isMobile ? 0.82 : 1;
   const baseX = isMobile ? 0 : (isRight ? 3.12 : -3.12);
   const baseY = isMobile ? 0.55 : [0.34, -0.58, 0.75, -0.24][index % 4];
-  const baseZ = -11.2 - index * 11.1;
+  const baseZ = -PROJECT_SPACING * (index + 1);
   const baseRotation = isRight ? -0.105 : 0.105;
 
   useFrame((state, delta) => {
@@ -322,7 +325,7 @@ function ProjectWindow({
           </div>
         </div>
       </Html>
-      <pointLight position={[0, 0, 1.2]} color="#81f075" intensity={active ? 2.7 : 1.05} distance={8} decay={2} />
+      <pointLight position={[0, 0, 1.2]} color="#b1e5f2" intensity={active ? 2.7 : 1.05} distance={8} decay={2} />
     </group>
   );
 }
@@ -332,8 +335,8 @@ function RoundedFrame({ active }: { active: boolean }) {
     <group>
       <RoundedBox args={[5.42, 3.56, 0.22]} radius={0.14} smoothness={5}>
         <meshPhysicalMaterial
-          color="#0d1510"
-          emissive="#183720"
+          color="#30303f"
+          emissive="#454553"
           emissiveIntensity={active ? 0.52 : 0.24}
           metalness={0.67}
           roughness={0.27}
@@ -342,11 +345,11 @@ function RoundedFrame({ active }: { active: boolean }) {
         />
       </RoundedBox>
       <RoundedBox args={[5.34, 3.48, 0.025]} radius={0.13} smoothness={5} position={[0, 0, 0.112]}>
-        <meshBasicMaterial color={active ? '#9eff75' : '#6c9d72'} transparent opacity={active ? 0.24 : 0.095} />
+        <meshBasicMaterial color={active ? '#b1e5f2' : '#a6a6a8'} transparent opacity={active ? 0.24 : 0.095} />
       </RoundedBox>
       <mesh position={[0, -1.78, 0.07]}>
         <boxGeometry args={[2.6, 0.016, 0.02]} />
-        <meshBasicMaterial color="#9eff75" transparent opacity={active ? 0.8 : 0.42} />
+        <meshBasicMaterial color="#b1e5f2" transparent opacity={active ? 0.8 : 0.42} />
       </mesh>
     </group>
   );
@@ -369,17 +372,17 @@ export function ExperienceCanvas({
           gl.outputColorSpace = THREE.SRGBColorSpace;
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.04;
-          gl.setClearColor('#070a08', 1);
+          gl.setClearColor('#272635', 1);
           onReady();
         }}
       >
-        <color attach="background" args={['#070a08']} />
-        <fog attach="fog" args={['#070a08', 24, 128]} />
-        <ambientLight intensity={0.68} color="#d3ead2" />
-        <hemisphereLight args={['#b9e9b0', '#07110a', 0.58]} />
-        <directionalLight position={[8, 10, 8]} intensity={1.4} color="#e4ffe1" />
-        <pointLight position={[-5, 4, -26]} intensity={5} distance={22} color="#2d7642" />
-        <pointLight position={[6, -1, -62]} intensity={4.5} distance={26} color="#244f32" />
+        <color attach="background" args={['#272635']} />
+        <fog attach="fog" args={['#272635', 24, 128]} />
+        <ambientLight intensity={0.68} color="#cecece" />
+        <hemisphereLight args={['#b1e5f2', '#272635', 0.58]} />
+        <directionalLight position={[8, 10, 8]} intensity={1.4} color="#e8e9f3" />
+        <pointLight position={[-5, 4, -26]} intensity={5} distance={22} color="#6d8790" />
+        <pointLight position={[6, -1, -62]} intensity={4.5} distance={26} color="#535866" />
         <CameraRig reducedMotion={reducedMotion} />
         <EnvironmentalRails />
         <DustField reducedMotion={reducedMotion} />
