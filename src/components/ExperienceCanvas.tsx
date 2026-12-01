@@ -23,10 +23,10 @@ function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
 
   useFrame((state, delta) => {
     const progress = sceneState.progress;
-    const mobile = state.size.width < 720;
+    const compactLayout = state.size.width < 900 || state.size.width / state.size.height < 1.22;
     const camera = state.camera;
     if (camera instanceof THREE.PerspectiveCamera) {
-      const targetFov = mobile ? 55 : 43;
+      const targetFov = compactLayout ? 55 : 43;
       if (camera.fov !== targetFov) {
         camera.fov = targetFov;
         camera.updateProjectionMatrix();
@@ -221,9 +221,9 @@ function ProjectWindow({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const { size } = useThree();
-  const isMobile = size.width < 720;
+  const isMobile = size.width < 900 || size.width / size.height < 1.22;
   const isRight = index % 2 === 0;
-  const mobileScale = isMobile ? 0.82 : 1;
+  const mobileScale = isMobile ? 0.78 : 1;
   const baseX = isMobile ? 0 : (isRight ? 3.12 : -3.12);
   const baseY = isMobile ? 0.55 : [0.34, -0.58, 0.75, -0.24][index % 4];
   const baseZ = -PROJECT_SPACING * (index + 1);
@@ -333,7 +333,7 @@ function ProjectWindow({
 function RoundedFrame({ active }: { active: boolean }) {
   return (
     <group>
-      <RoundedBox args={[5.42, 3.56, 0.22]} radius={0.14} smoothness={5}>
+      <RoundedBox args={[4.98, 3.24, 0.2]} radius={0.13} smoothness={5}>
         <meshPhysicalMaterial
           color="#30303f"
           emissive="#454553"
@@ -344,11 +344,11 @@ function RoundedFrame({ active }: { active: boolean }) {
           clearcoatRoughness={0.24}
         />
       </RoundedBox>
-      <RoundedBox args={[5.34, 3.48, 0.025]} radius={0.13} smoothness={5} position={[0, 0, 0.112]}>
+      <RoundedBox args={[4.9, 3.16, 0.025]} radius={0.12} smoothness={5} position={[0, 0, 0.102]}>
         <meshBasicMaterial color={active ? '#b1e5f2' : '#a6a6a8'} transparent opacity={active ? 0.24 : 0.095} />
       </RoundedBox>
-      <mesh position={[0, -1.78, 0.07]}>
-        <boxGeometry args={[2.6, 0.016, 0.02]} />
+      <mesh position={[0, -1.62, 0.06]}>
+        <boxGeometry args={[2.36, 0.016, 0.02]} />
         <meshBasicMaterial color="#b1e5f2" transparent opacity={active ? 0.8 : 0.42} />
       </mesh>
     </group>
