@@ -223,7 +223,7 @@ function ProjectWindow({
   const { size } = useThree();
   const isMobile = size.width < 900 || size.width / size.height < 1.22;
   const isRight = index % 2 === 0;
-  const mobileScale = isMobile ? 0.78 : 1;
+  const mobileScale = isMobile ? 0.74 : 1;
   const baseX = isMobile ? 0 : (isRight ? 3.12 : -3.12);
   const baseY = isMobile ? 0.55 : [0.34, -0.58, 0.75, -0.24][index % 4];
   const baseZ = -PROJECT_SPACING * (index + 1);
@@ -333,7 +333,7 @@ function ProjectWindow({
 function RoundedFrame({ active }: { active: boolean }) {
   return (
     <group>
-      <RoundedBox args={[4.98, 3.24, 0.2]} radius={0.13} smoothness={5}>
+      <RoundedBox args={[4.45, 2.9, 0.18]} radius={0.115} smoothness={5}>
         <meshPhysicalMaterial
           color="#30303f"
           emissive="#454553"
@@ -344,11 +344,11 @@ function RoundedFrame({ active }: { active: boolean }) {
           clearcoatRoughness={0.24}
         />
       </RoundedBox>
-      <RoundedBox args={[4.9, 3.16, 0.025]} radius={0.12} smoothness={5} position={[0, 0, 0.102]}>
+      <RoundedBox args={[4.38, 2.83, 0.025]} radius={0.105} smoothness={5} position={[0, 0, 0.092]}>
         <meshBasicMaterial color={active ? '#b1e5f2' : '#a6a6a8'} transparent opacity={active ? 0.24 : 0.095} />
       </RoundedBox>
-      <mesh position={[0, -1.62, 0.06]}>
-        <boxGeometry args={[2.36, 0.016, 0.02]} />
+      <mesh position={[0, -1.45, 0.055]}>
+        <boxGeometry args={[2.1, 0.016, 0.02]} />
         <meshBasicMaterial color="#b1e5f2" transparent opacity={active ? 0.8 : 0.42} />
       </mesh>
     </group>

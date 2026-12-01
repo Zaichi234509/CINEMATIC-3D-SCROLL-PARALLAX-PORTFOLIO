@@ -112,7 +112,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 .active-project-readout { position: fixed; z-index: 9; bottom: 27px; left: clamp(24px, 5vw, 80px); display: flex; align-items: center; gap: 9px; color: rgba(194, 210, 213, 0.52); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: 0.12em; pointer-events: none; }
 .active-project-readout__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(177, 229, 242, 0.8); }
 
-.project-window { width: min(500px, calc(100vw - 40px)); height: auto; aspect-ratio: 1.57; cursor: pointer; color: var(--paper); user-select: none; transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; transition: box-shadow 260ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.project-window { width: min(440px, calc(100vw - 40px)); height: auto; aspect-ratio: 1.57; cursor: pointer; color: var(--paper); user-select: none; transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; transition: box-shadow 260ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .project-window__surface { display: grid; width: 100%; height: 100%; grid-template-rows: 31px minmax(0, 1fr) 36px; overflow: hidden; border: 1px solid rgba(202, 234, 241, 0.25); border-radius: 12px; background: rgba(39, 38, 53, 0.96); box-shadow: 0 23px 65px rgba(0, 0, 0, 0.57), inset 0 0 0 1px rgba(232, 233, 243, 0.025), 0 0 35px rgba(64, 131, 144, 0.07); backdrop-filter: blur(12px); transition: border-color 260ms ease, box-shadow 260ms ease; }
 .project-window:hover .project-window__surface, .project-window.is-active .project-window__surface { border-color: rgba(177, 229, 242, 0.5); box-shadow: 0 28px 75px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(177, 229, 242, 0.09), 0 0 45px rgba(79, 172, 191, 0.15); }
 .project-window__topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-bottom: 1px solid rgba(191, 225, 232, 0.1); background: linear-gradient(180deg, rgba(39, 38, 53, 0.96), rgba(39, 38, 53, 0.9)); color: rgba(185, 206, 210, 0.58); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: 0.08em; }
@@ -155,8 +155,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 .project-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; overflow: hidden; perspective: 1700px; }
 .project-modal__backdrop { position: absolute; inset: 0; background: rgba(39, 38, 53, 0.78); backdrop-filter: blur(11px) brightness(0.62); }
 .project-modal__stage { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; padding: clamp(14px, 3.5vw, 54px); perspective: 1600px; pointer-events: none; }
-.project-modal__card { position: relative; display: grid; width: min(980px, 100%); min-height: min(540px, calc(100svh - 80px)); max-height: calc(100svh - 64px); grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); overflow: hidden; border: 1px solid rgba(200, 234, 240, 0.25); border-radius: 18px; background: linear-gradient(136deg, rgba(39, 38, 53, 0.98), rgba(39, 38, 53, 0.99)); box-shadow: 0 42px 125px rgba(0, 0, 0, 0.68), 0 0 80px rgba(64, 127, 140, 0.11), inset 0 0 0 1px rgba(232, 233, 243, 0.025); transform-style: preserve-3d; transform-origin: center center; will-change: transform, opacity; pointer-events: auto; }
-.project-modal__visual { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 14px; padding: 20px; background: radial-gradient(ellipse at 45% 48%, rgba(56, 103, 113, 0.18), transparent 58%), linear-gradient(160deg, rgba(26, 39, 42, 0.68), rgba(39, 38, 53, 0.92)); }
+.project-modal__card { position: relative; display: grid; width: min(880px, 100%); min-height: min(490px, calc(100svh - 80px)); max-height: calc(100svh - 64px); grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); overflow: hidden; border: 1px solid rgba(200, 234, 240, 0.25); border-radius: 18px; background: linear-gradient(136deg, rgba(39, 38, 53, 0.98), rgba(39, 38, 53, 0.99)); box-shadow: 0 42px 125px rgba(0, 0, 0, 0.68), 0 0 80px rgba(64, 127, 140, 0.11), inset 0 0 0 1px rgba(232, 233, 243, 0.025); transform-style: preserve-3d; transform-origin: center center; will-change: transform, opacity; pointer-events: auto; }
+.project-modal__visual { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 18px; background: radial-gradient(ellipse at 45% 48%, rgba(56, 103, 113, 0.18), transparent 58%), linear-gradient(160deg, rgba(26, 39, 42, 0.68), rgba(39, 38, 53, 0.92)); }
 .project-modal__visual::after { position: absolute; inset: 0; z-index: 2; border-right: 1px solid rgba(188, 223, 230, 0.1); pointer-events: none; content: ""; }
 .project-modal__visual-head, .project-modal__visual-foot { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; color: rgba(186, 204, 208, 0.52); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: 0.18em; }
 .project-modal__number { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); }
@@ -170,8 +170,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 .project-modal__live-tag i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); }
 .project-modal__visual-foot { color: rgba(192, 212, 216, 0.72); }
 .project-modal__visual-foot svg { color: var(--accent); }
-.project-modal__details { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding: clamp(24px, 3.6vw, 46px); }
-.project-modal__topline { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
+.project-modal__details { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding: clamp(22px, 3.3vw, 40px); }
+.project-modal__topline { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
 .project-modal__eyebrow { color: rgba(177, 229, 242, 0.7); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: 0.17em; }
 .project-modal__close { display: grid; place-items: center; width: 35px; height: 35px; flex: none; border: 1px solid rgba(194, 222, 228, 0.16); border-radius: 50%; background: rgba(220, 240, 244, 0.035); color: rgba(223, 235, 238, 0.78); cursor: pointer; transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease; }
 .project-modal__close:hover { transform: rotate(90deg); border-color: rgba(177, 229, 242, 0.5); background: rgba(177, 229, 242, 0.08); color: var(--accent); }
@@ -194,7 +194,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 .scene-fallback__artifact span, .scene-fallback__artifact i, .scene-fallback__artifact b { position: absolute; inset: 16%; border: 1px solid rgba(177, 229, 242, 0.52); transform: rotate(45deg); box-shadow: 0 0 32px rgba(75, 158, 174, 0.15), inset 0 0 28px rgba(75, 158, 174, 0.1); }
 .scene-fallback__artifact i { inset: 28%; border-color: rgba(177, 229, 242, 0.62); transform: rotate(22deg); }
 .scene-fallback__artifact b { inset: 41%; border-color: rgba(177, 229, 242, 0.76); transform: rotate(0deg); }
-.scene-fallback__window { position: absolute; top: 52%; right: 8%; width: min(34vw, 420px); height: min(29vh, 320px); overflow: hidden; border: 1px solid rgba(177, 229, 242, 0.3); border-radius: 8px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.48); transform: translateY(-50%); }
+.scene-fallback__window { position: absolute; top: 52%; right: 8%; width: min(30vw, 370px); height: min(27vh, 280px); overflow: hidden; border: 1px solid rgba(177, 229, 242, 0.3); border-radius: 8px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.48); transform: translateY(-50%); }
 .scene-fallback__window img, .scene-fallback__window iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .scene-loader-label { position: fixed; right: 32px; bottom: 25px; z-index: 10; display: flex; align-items: center; gap: 9px; color: rgba(190, 207, 211, 0.42); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 7px; letter-spacing: 0.16em; pointer-events: none; }
 .scene-loader-label span { color: var(--accent); animation: pulse 1s ease-in-out infinite; }
@@ -215,9 +215,9 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
   .project-chapter--caption-right .project-caption { right: 7vw; }
   .scene-index { right: 13px; }
   .project-modal__card { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
-  .project-modal__visual { padding: 16px; }
-  .project-modal__details { padding: 24px; }
-  .project-modal__topline { margin-bottom: 16px; }
+  .project-modal__visual { padding: 14px; }
+  .project-modal__details { padding: 22px; }
+  .project-modal__topline { margin-bottom: 14px; }
   .project-modal__actions { padding-top: 20px; }
 }
 
@@ -263,14 +263,14 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
   .back-to-top { right: 21px; bottom: 66px; font-size: 7px; }
   .site-footer { right: 20px; bottom: 17px; left: 20px; font-size: 6px; }
   .scene-fallback__artifact { top: 38%; left: 76%; width: 42vw; }
-  .scene-fallback__window { top: 42%; right: auto; left: 50%; width: min(340px, 82vw); height: min(25svh, 210px); transform: translate(-50%, -50%); }
-  .project-window { width: min(430px, calc(100vw - 36px)); }
+  .scene-fallback__window { top: 42%; right: auto; left: 50%; width: min(310px, 78vw); height: min(23svh, 190px); transform: translate(-50%, -50%); }
+  .project-window { width: min(390px, calc(100vw - 36px)); }
   .project-modal__stage { padding: 12px; }
-  .project-modal__card { display: flex; width: min(590px, 100%); min-height: 0; max-height: calc(100svh - 24px); flex-direction: column; overflow-y: auto; border-radius: 14px; }
-  .project-modal__visual { min-height: 0; gap: 12px; padding: 14px; }
-  .project-modal__media { min-height: 160px; height: min(31svh, 230px); flex: none; }
-  .project-modal__details { padding: 22px 24px 24px; }
-  .project-modal__topline { margin-bottom: 15px; }
+  .project-modal__card { display: flex; width: min(540px, 100%); min-height: 0; max-height: calc(100svh - 24px); flex-direction: column; overflow-y: auto; border-radius: 14px; }
+  .project-modal__visual { min-height: 0; gap: 10px; padding: 12px; }
+  .project-modal__media { min-height: 145px; height: min(29svh, 210px); flex: none; }
+  .project-modal__details { padding: 20px 22px 22px; }
+  .project-modal__topline { margin-bottom: 14px; }
   .project-modal__details h2 { max-width: 100%; font-size: clamp(23px, 4.5vw, 32px); }
   .project-modal__description { margin-top: 11px; font-size: 12px; line-height: 1.6; }
   .project-modal__tech-section { margin-top: 18px; }
@@ -290,26 +290,26 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
   .hero-intro { max-width: 250px; }
   .hero-actions { align-items: flex-start; }
   .button--primary { gap: 9px; }
-  .project-window { width: min(380px, calc(100vw - 32px)); height: auto; aspect-ratio: 1.57; }
-  .project-window__surface { grid-template-rows: 26px minmax(0, 1fr) 31px; border-radius: 9px; }
+  .project-window { width: min(330px, calc(100vw - 32px)); height: auto; aspect-ratio: 1.57; }
+  .project-window__surface { grid-template-rows: 24px minmax(0, 1fr) 28px; border-radius: 9px; }
   .project-window__topbar { padding-inline: 8px; font-size: 7px; }
   .project-window__footer { padding-inline: 8px; font-size: 6px; }
   .project-window__open { gap: 3px; }
   .project-window__project-mark { right: 8px; bottom: 7px; font-size: 6px; }
   .project-modal__stage { padding: 8px; }
-  .project-modal__card { width: min(520px, 100%); max-height: calc(100svh - 16px); border-radius: 12px; }
-  .project-modal__visual { gap: 9px; padding: 11px; }
+  .project-modal__card { width: min(480px, 100%); max-height: calc(100svh - 16px); border-radius: 12px; }
+  .project-modal__visual { gap: 8px; padding: 10px; }
   .project-modal__visual-head, .project-modal__visual-foot { font-size: 7px; }
-  .project-modal__media { min-height: 132px; height: min(27svh, 190px); flex: none; }
-  .project-modal__details { padding: 17px 17px 18px; }
-  .project-modal__topline { margin-bottom: 13px; }
-  .project-modal__details h2 { max-width: 100%; font-size: clamp(22px, 6.8vw, 30px); }
-  .project-modal__description { margin-top: 9px; font-size: 11px; line-height: 1.5; }
-  .project-modal__tech-section { margin-top: 15px; }
+  .project-modal__media { min-height: 118px; height: min(25svh, 170px); flex: none; }
+  .project-modal__details { padding: 15px 15px 16px; }
+  .project-modal__topline { margin-bottom: 11px; }
+  .project-modal__details h2 { max-width: 100%; font-size: clamp(20px, 6.5vw, 28px); }
+  .project-modal__description { margin-top: 8px; font-size: 10.5px; line-height: 1.5; }
+  .project-modal__tech-section { margin-top: 13px; }
   .project-modal__tech-list { gap: 5px; margin-top: 7px; }
   .project-modal__tech-list li { padding: 5px 7px; font-size: 7px; }
-  .project-modal__actions { gap: 6px; margin-top: 0; padding-top: 16px; }
-  .project-modal__action { min-height: 38px; padding-inline: 8px; font-size: 7px; }
+  .project-modal__actions { gap: 6px; margin-top: 0; padding-top: 14px; }
+  .project-modal__action { min-height: 36px; padding-inline: 8px; font-size: 7px; }
   .project-modal__preview-note { font-size: 9px; }
   .back-to-top { bottom: 61px; }
 }
@@ -352,7 +352,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 }
 
 @media (max-height: 560px) and (orientation: landscape) and (min-width: 600px) {
-  .project-modal__card { display: grid; width: min(850px, 100%); height: calc(100svh - 16px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .project-modal__card { display: grid; width: min(780px, 100%); height: calc(100svh - 16px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
   .project-modal__visual { min-height: 0; overflow: hidden; }
   .project-modal__media { min-height: 0; height: auto; flex: 1; }
   .project-modal__details { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
