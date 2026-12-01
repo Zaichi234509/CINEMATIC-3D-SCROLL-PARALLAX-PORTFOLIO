@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#070A08',
-        forest: '#101713',
-        lime: '#9EFF75',
-        emerald: '#27613C',
-        paper: '#F1F5F1',
-        mist: '#89958C',
+        ink: '#272635',
+        forest: '#30303F',
+        cyan: '#B1E5F2',
+        silver: '#A6A6A8',
+        gray: '#CECECE',
+        paper: '#E8E9F3',
       },
     },
   },
