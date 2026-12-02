@@ -144,7 +144,14 @@ function SceneFallback({
 function ContactItem({ label, href, email = false }: { label: string; href: string; email?: boolean }) {
   if (href) {
     return (
-      <a className="final-link" href={email ? `mailto:${href}` : href} target={email ? undefined : '_blank'} rel={email ? undefined : 'noreferrer'}>
+      <a
+        className="final-link"
+        href={email ? `mailto:${href}` : href}
+        target={email ? undefined : '_blank'}
+        rel={email ? undefined : 'noreferrer'}
+        title={email ? href : undefined}
+        aria-label={email ? `Email ${href}` : `${label} — opens in a new tab`}
+      >
         {label} <ArrowUpRight size={14} aria-hidden="true" />
       </a>
     );

@@ -135,8 +135,8 @@ export const projects: Project[] = [
 
 export const portfolioLinks = {
   github: 'https://github.com/Zaichi234509',
-  // The brief names Email and Resume, but provides no address or resume URL.
-  // Keep both unset rather than inventing contact details or a dead destination.
-  email: '',
-  resume: '',
+  email: 'Jastinetolentino4@gmail.com',
+  // One-page PDF generated from Jastineresumespc.docx and served from public/resume.
+  // To update the resume, replace that PDF (or point this at a new file name).
+  resume: `${import.meta.env.BASE_URL}resume/Jastine-Tolentino-Resume.pdf`,
 } as const;
