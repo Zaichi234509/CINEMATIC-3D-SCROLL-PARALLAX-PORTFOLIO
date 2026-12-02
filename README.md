@@ -440,3 +440,18 @@ The 3D environment is the storytelling medium.
 My actual projects are the main characters.
 
 Build the experience around that principle.
+
+## 11. CONTACT AND RESUME
+
+The GitHub, Email, and Resume links in the final scene come from `portfolioLinks` in `src/data/projects.ts`.
+
+- **Email:** `Jastinetolentino4@gmail.com` (opens the visitor's mail app).
+- **Resume:** `public/resume/Jastine-Tolentino-Resume.pdf`, a one-page PDF generated from `Jastineresumespc.docx`.
+
+To update the resume, export a new PDF and replace `public/resume/Jastine-Tolentino-Resume.pdf`. If the file name changes, update `portfolioLinks.resume` to match.
+
+## 12. JOURNEY INTERFACE
+
+The exhibition uses a departure-board-inspired interface, a scrolling route ticker, and floating 3D station signs while retaining the original project links and descriptions. The `sign` and `titleLines` fields in `src/data/projects.ts` control the signs and station headings. The decorative ticker and 3D motion respect the reduced-motion preference, and the existing fallback remains available when WebGL is unavailable.
+
+Barlow Condensed and JetBrains Mono are included under the SIL Open Font License; their license texts are in `public/fonts/`.

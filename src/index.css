@@ -362,3 +362,81 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .film-grain { animation: none; }
 }
+
+/* The exhibition as a journey: station typography, departure board and route strip. */
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/BarlowCondensed-Bold.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/BarlowCondensed-SemiBold.ttf') format('truetype'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/JetBrainsMono-Variable.ttf') format('truetype'); font-style: normal; font-weight: 100 800; font-display: swap; }
+.hero-copy h1, .finale-copy h2, .project-caption .station-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: -.025em; }
+.hero-copy h1 { font-size: clamp(80px, 10.8vw, 155px); line-height: .79; }
+.finale-copy h2 { font-size: clamp(64px, 8.5vw, 120px); line-height: .83; }
+.hero-board { position: absolute; z-index: 5; top: 120px; right: clamp(50px, 8vw, 135px); width: 325px; pointer-events: none; }
+.board { padding: 13px 15px 14px; border: 1px solid rgba(177,229,242,.25); background: rgba(19,20,29,.88); box-shadow: 0 20px 55px rgba(0,0,0,.25), inset 0 0 30px rgba(177,229,242,.025); }
+.board__head { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(177,229,242,.2); color: var(--accent); font: 600 9px/1.3 'JetBrains Mono', monospace; letter-spacing: .08em; }
+.board__head span:last-child { color: var(--muted); }
+.board__rows { display: grid; gap: 6px; margin: 10px 0 0; }
+.board__row { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 6px; }
+.board__row dt { color: rgba(206,206,206,.58); font: 600 8px 'JetBrains Mono', monospace; letter-spacing: .1em; }
+.board__row dd { display: flex; gap: 2px; margin: 0; }
+.flap { position: relative; display: inline-block; width: 19px; height: 28px; flex: none; overflow: hidden; border: 1px solid #434451; border-radius: 2px; background: #22232e; color: var(--paper); font: 700 21px/28px 'Barlow Condensed', sans-serif; text-align: center; box-shadow: 0 2px 2px rgba(0,0,0,.3); }
+.flap__top, .flap__bottom { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; }
+.flap__top { top: 0; background: rgba(255,255,255,.025); border-bottom: 1px solid rgba(0,0,0,.65); }
+.flap__bottom { bottom: 0; }
+.flap__top::before, .flap__bottom::before { position: absolute; left: 0; width: 100%; content: attr(data-char); }
+.flap__top::before { top: 0; }
+.flap__bottom::before { bottom: 0; }
+.journey-ticker { position: fixed; z-index: 13; right: 0; bottom: 0; left: 0; height: 25px; overflow: hidden; border-top: 1px solid rgba(177,229,242,.2); background: #1c1d29; color: rgba(177,229,242,.74); pointer-events: none; }
+.journey-ticker__track { display: flex; width: max-content; animation: journey-marquee 65s linear infinite; }
+.journey-ticker__track span { flex: none; white-space: pre; font: 600 8px/24px 'JetBrains Mono', monospace; letter-spacing: .12em; }
+@keyframes journey-marquee { to { transform: translateX(-50%); } }
+.journey-hud { position: fixed; z-index: 10; right: clamp(24px,5vw,80px); bottom: 37px; display: flex; gap: 20px; color: rgba(177,229,242,.5); font: 600 8px 'JetBrains Mono', monospace; letter-spacing: .12em; pointer-events: none; }
+.active-project-readout { bottom: 38px; }
+.scroll-cue { bottom: 49px; }
+.hero-coordinate { bottom: 51px; }
+.site-footer { bottom: 34px; }
+.back-to-top { bottom: 83px; }
+.project-caption { width: min(410px, 34vw); bottom: clamp(90px, 13vh, 140px); }
+.project-caption__topline { gap: 10px; color: rgba(177,229,242,.6); font-family: 'JetBrains Mono', monospace; line-height: 1.5; }
+.project-caption .station-title { margin: 19px 0 0; color: var(--paper); font-size: clamp(36px, 4.1vw, 60px); line-height: .9; text-transform: uppercase; }
+.project-caption .station-title span { color: transparent; -webkit-text-stroke: 1px rgba(232,233,243,.75); }
+.project-caption p { margin: 17px 0; max-width: 370px; color: rgba(221,229,231,.76); font-size: 13px; font-weight: 400; line-height: 1.65; letter-spacing: 0; text-transform: none; }
+.station-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 20px; padding: 0; list-style: none; }
+.station-tags li { padding: 5px 7px; border: 1px solid rgba(177,229,242,.2); border-radius: 2px; color: rgba(206,229,234,.75); font: 500 8px 'JetBrains Mono', monospace; text-transform: uppercase; }
+.project-chapter--caption-right .station-tags { justify-content: flex-end; }
+.project-chapter--caption-right .project-caption p { margin-left: auto; }
+@media (max-width: 900px) {
+  .hero-board { right: 42px; width: 290px; }
+  .project-caption { width: min(370px, 40vw); }
+}
+@media (max-width: 720px) {
+  .hero-copy h1 { font-size: clamp(66px, 15vw, 100px); }
+  .hero-board { top: 84px; right: 20px; width: 230px; }
+  .board { padding: 8px 10px; }
+  .board__head { padding-bottom: 6px; font-size: 7px; }
+  .board__rows { gap: 3px; margin-top: 6px; }
+  .board__row { grid-template-columns: 42px 1fr; }
+  .board__row dt { font-size: 7px; }
+  .flap { width: 14px; height: 19px; font-size: 15px; line-height: 19px; }
+  .hero-copy { padding-top: 70px; }
+  .project-caption, .project-chapter--caption-left .project-caption, .project-chapter--caption-right .project-caption { bottom: 63px; padding: 12px 14px; }
+  .project-caption .station-title { margin: 9px 0 0; font-size: clamp(29px, 8vw, 42px); line-height: .9; }
+  .project-caption p { display: block; max-width: none; margin: 8px 0; font-size: 11px; line-height: 1.4; }
+  .project-caption button { float: none; margin: 0; }
+  .station-tags { margin: 0 0 9px; }
+  .station-tags li { font-size: 7px; padding: 4px 5px; }
+  .project-chapter--caption-right .station-tags { justify-content: flex-start; }
+  .scroll-cue { bottom: 39px; }
+  .hero-coordinate { bottom: 42px; }
+  .journey-hud { right: 20px; bottom: 35px; font-size: 7px; }
+  .journey-hud span:first-child { display: none; }
+  .active-project-readout { bottom: 36px; }
+  .site-footer { bottom: 34px; }
+  .back-to-top { bottom: 70px; }
+}
+@media (max-height: 680px) {
+  .hero-board { display: none; }
+  .hero-copy { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .journey-ticker__track { animation: none; } }
+
+@media (max-width: 720px) { .finale-copy h2 { font-size: clamp(43px, 12vw, 62px); } }
