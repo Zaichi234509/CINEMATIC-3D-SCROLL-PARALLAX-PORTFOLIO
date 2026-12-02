@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { CanvasErrorBoundary } from './components/CanvasErrorBoundary';
 import { ProjectModal } from './components/ProjectModal';
+import { SplitFlapBoard } from './components/SplitFlap';
 import { portfolioLinks, projects, type Project } from './data/projects';
 import { sceneState, setSceneProgress } from './lib/sceneState';
 
@@ -267,8 +268,21 @@ export default function App() {
         <span className="scene-index__line" aria-hidden="true" />
       </nav>
 
+      <div className="journey-ticker" aria-hidden="true">
+        <div className="journey-ticker__track">
+          {[0, 1].map((copy) => <span key={copy}>{projects.map((project) => `${project.number} · ${project.shortTitle}   —   `).join('')}</span>)}
+        </div>
+      </div>
+
       <main ref={trackRef} className="experience-scroll-track" id="experience">
         <section className="experience-chapter hero-chapter" id="home" data-chapter="hero" aria-labelledby="hero-title">
+          <div className="hero-board">
+            <SplitFlapBoard title="DEPARTURE · SELECTED WORK" meta="JT / 01" rows={[
+              { label: 'ROUTE', value: 'EXHIBITION' },
+              { label: 'STOPS', value: String(projects.length).padStart(2, '0') },
+              { label: 'NEXT', value: projects[0].sign },
+            ]} reducedMotion={reducedMotion} />
+          </div>
           <div className="hero-copy">
             <div className="eyebrow hero-eyebrow"><span className="live-pulse" /> INDEPENDENT CREATIVE DEVELOPER</div>
             <h1 id="hero-title">JASTINE<br /><span>TOLENTINO</span></h1>
@@ -282,9 +296,9 @@ export default function App() {
             </div>
           </div>
           <a className="scroll-cue" href="#project-01" onClick={(event) => { event.preventDefault(); jumpTo('project-01'); }}>
-            <span>SCROLL TO EXPLORE</span><i aria-hidden="true" /><ArrowDown size={14} aria-hidden="true" />
+            <span>SCROLL = EXPLORE</span><i aria-hidden="true" /><ArrowDown size={14} aria-hidden="true" />
           </a>
-          <div className="hero-coordinate" aria-hidden="true"><span>00</span> / ARRIVAL</div>
+          <div className="hero-coordinate" aria-hidden="true"><span>00</span> / DEPARTURE</div>
         </section>
 
         {projects.map((project, index) => {
@@ -299,10 +313,11 @@ export default function App() {
               aria-labelledby={`chapter-title-${project.id}`}
             >
               <h2 id={`chapter-title-${project.id}`} className="visually-hidden">{project.title}</h2>
-              <p className="visually-hidden">{project.description}</p>
               <div className={`project-caption${isActive ? ' is-visible' : ''}`} aria-hidden={!isActive}>
-                <div className="project-caption__topline"><span>PROJECT {project.number}</span><span>08</span></div>
-                <p>{project.category}</p>
+                <div className="project-caption__topline"><span>{project.number} · STATION · {project.category}</span><span>{String(projects.length).padStart(2, '0')}</span></div>
+                <div className="station-title" aria-hidden="true">{project.titleLines[0]}<br /><span>{project.titleLines[1]}</span></div>
+                <p>{project.description}</p>
+                <ul className="station-tags" aria-label="Technologies">{project.technologies.slice(0, 3).map((technology) => <li key={technology}>{technology}</li>)}</ul>
                 <button type="button" disabled={!isActive} onClick={() => setSelectedProject(project)}>
                   EXPLORE PROJECT <ArrowUpRight size={14} aria-hidden="true" />
                 </button>
@@ -329,6 +344,8 @@ export default function App() {
           <footer className="site-footer"><span>JASTINE B. TOLENTINO</span><span>INTERACTIVE DIGITAL EXHIBITION</span></footer>
         </section>
       </main>
+
+      {activeProject && <div className="journey-hud" aria-hidden="true"><span>JT / SELECTED WORK</span><span>{activeProject.number} / {String(projects.length).padStart(2, '0')}</span></div>}
 
       {activeProject && !selectedProject && (
         <div className="active-project-readout" aria-live="polite" aria-atomic="true">

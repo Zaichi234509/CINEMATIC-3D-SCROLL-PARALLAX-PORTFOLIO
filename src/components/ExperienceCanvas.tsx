@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { Project } from '../data/projects';
 import { projects } from '../data/projects';
 import { sceneState } from '../lib/sceneState';
+import { FloatingText } from './FloatingText';
 
 type ExperienceCanvasProps = {
   activeProjectId?: string;
@@ -177,6 +178,8 @@ function EntranceArtifact({ reducedMotion }: { reducedMotion: boolean }) {
 
 function ExitPortal({ reducedMotion }: { reducedMotion: boolean }) {
   const portalRef = useRef<THREE.Group>(null);
+  const { size } = useThree();
+  const compactLayout = size.width < 900 || size.width / size.height < 1.22;
 
   useFrame((_, delta) => {
     if (reducedMotion || !portalRef.current) return;
@@ -184,7 +187,7 @@ function ExitPortal({ reducedMotion }: { reducedMotion: boolean }) {
   });
 
   return (
-    <group ref={portalRef} position={[0, 0.05, -SCROLL_DISTANCE]}>
+    <group ref={portalRef} position={[compactLayout ? 4.8 : 4.2, compactLayout ? 1 : 0.05, -SCROLL_DISTANCE]} scale={compactLayout ? 0.6 : 1}>
       <mesh>
         <torusGeometry args={[2.82, 0.09, 14, 140]} />
         <meshStandardMaterial color="#b1e5f2" emissive="#8bcddd" emissiveIntensity={1.8} metalness={0.2} roughness={0.28} />
@@ -228,6 +231,9 @@ function ProjectWindow({
   const baseY = isMobile ? 0.55 : [0.34, -0.58, 0.75, -0.24][index % 4];
   const baseZ = -PROJECT_SPACING * (index + 1);
   const baseRotation = isRight ? -0.105 : 0.105;
+  // Keep the DOM preview aligned with the 3D frame at each responsive width.
+  const previewWidth = size.width <= 520 ? Math.min(330, size.width - 32) : size.width <= 720 ? Math.min(390, size.width - 36) : Math.min(440, size.width - 40);
+  const distanceFactor = 1780 / previewWidth;
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
@@ -258,11 +264,13 @@ function ProjectWindow({
   return (
     <group ref={groupRef} position={[baseX, baseY, baseZ]} rotation={[0, baseRotation, 0]} scale={mobileScale}>
       <RoundedFrame active={active} />
-      <Html transform center position={[0, 0, 0.14]} distanceFactor={9.2} zIndexRange={[20, 0]}>
+      <Html transform center position={[0, 0, 0.14]} distanceFactor={distanceFactor} zIndexRange={[20, 0]}>
         <div
           className={`project-window${active ? ' is-active' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={active ? 0 : -1}
+          aria-hidden={!active}
+          style={{ pointerEvents: active ? 'auto' : 'none' }}
           aria-label={`Open details for ${project.title}`}
           onClick={(event) => {
             event.stopPropagation();
@@ -325,6 +333,16 @@ function ProjectWindow({
           </div>
         </div>
       </Html>
+      <FloatingText
+        text={project.sign}
+        position={[0, 2.08, 0.14]}
+        size={0.6}
+        maxWidth={3.2}
+        phase={index * 0.9}
+        color="#e8e9f3"
+        glow={0.22}
+        reducedMotion={reducedMotion}
+      />
       <pointLight position={[0, 0, 1.2]} color="#b1e5f2" intensity={active ? 2.7 : 1.05} distance={8} decay={2} />
     </group>
   );
@@ -353,6 +371,12 @@ function RoundedFrame({ active }: { active: boolean }) {
       </mesh>
     </group>
   );
+}
+
+function HeroFloatingName({ reducedMotion }: { reducedMotion: boolean }) {
+  const { size } = useThree();
+  if (size.width < 900 || size.width / size.height < 1.22) return null;
+  return <FloatingText text="JASTINE TOLENTINO" position={[2.55, -2.7, 0]} size={0.7} maxWidth={5.4} phase={0.4} color="#e8e9f3" glow={0.28} reducedMotion={reducedMotion} />;
 }
 
 export function ExperienceCanvas({
@@ -387,6 +411,7 @@ export function ExperienceCanvas({
         <EnvironmentalRails />
         <DustField reducedMotion={reducedMotion} />
         <EntranceArtifact reducedMotion={reducedMotion} />
+        <HeroFloatingName reducedMotion={reducedMotion} />
         {projects.map((project, index) => (
           <ProjectWindow
             key={project.id}

@@ -4,6 +4,10 @@ export type Project = {
   title: string;
   shortTitle: string;
   category: string;
+  /** One-word station sign rendered as floating 3D text above the project window. */
+  sign: string;
+  /** The title split into two display lines: the first solid, the second outlined. */
+  titleLines: [string, string];
   description: string;
   technologies: string[];
   liveUrl: string;
@@ -27,6 +31,8 @@ export const projects: Project[] = [
     title: 'HU TAO 3D AI VIRTUAL ASSISTANT',
     shortTitle: 'HU TAO · VRM ASSISTANT',
     category: '3D CHARACTER EXPERIENCE',
+    sign: 'ASSISTANT',
+    titleLines: ['HU TAO 3D AI', 'VIRTUAL ASSISTANT'],
     description: 'An immersive 3D character and AI assistant experience.',
     technologies: ['React', 'TypeScript', 'Three.js', '@pixiv/three-vrm', 'Tailwind CSS'],
     liveUrl: 'https://vrm-v1.vercel.app/',
@@ -41,6 +47,8 @@ export const projects: Project[] = [
     title: 'ATTACK ON TITAN ARCHIVE',
     shortTitle: 'ATTACK ON TITAN · ARCHIVE',
     category: 'CINEMATIC 3D ARCHIVE',
+    sign: 'ARCHIVE',
+    titleLines: ['ATTACK ON TITAN', 'ARCHIVE'],
     description: 'Cinematic 3D scrollytelling with a world map, character archive, Titan bestiary, and timeline.',
     technologies: ['Next.js', 'TypeScript', 'Three.js', 'GSAP', 'Lenis'],
     liveUrl: 'https://aot-nine-gamma.vercel.app/',
@@ -55,6 +63,8 @@ export const projects: Project[] = [
     title: 'LUPA: CHAMPION OF THE GREAT AGON',
     shortTitle: 'LUPA · GREAT AGON',
     category: 'PARALLAX EXPERIENCE',
+    sign: 'PARALLAX',
+    titleLines: ['LUPA: CHAMPION', 'OF THE GREAT AGON'],
     description: 'A 3D CSS parallax environment with ember particles, interactive tilt cards, and cinematic scrolling.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS'],
     liveUrl: 'https://zaichi234509.github.io/lupa/',
@@ -68,6 +78,8 @@ export const projects: Project[] = [
     title: 'DENIA: CLASSIFIED SUBJECT FILE',
     shortTitle: 'DENIA · SUBJECT FILE',
     category: 'CLASSIFIED DOSSIER',
+    sign: 'DOSSIER',
+    titleLines: ['DENIA: CLASSIFIED', 'SUBJECT FILE'],
     description: 'A classified dossier interface with multi-layer parallax, particles, and glitch effects.',
     technologies: ['HTML5', 'Tailwind CSS', 'Vanilla JavaScript', 'Phosphor Icons'],
     liveUrl: 'https://denia-kappa.vercel.app/',
@@ -82,6 +94,8 @@ export const projects: Project[] = [
     title: 'FOR YOU: HAND GESTURE LOVE QUEST',
     shortTitle: 'FOR YOU · GESTURE QUEST',
     category: 'GESTURE-DRIVEN EXPERIENCE',
+    sign: 'GESTURE',
+    titleLines: ['FOR YOU: HAND GESTURE', 'LOVE QUEST'],
     description: 'Hand gesture recognition with an interactive 3D landmark simulator and personalized experience.',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'MediaPipe Hands'],
     liveUrl: 'https://hand-gesture-rust.vercel.app/',
@@ -95,6 +109,8 @@ export const projects: Project[] = [
     title: 'FRAGRANCE IN THAW: HU TAO KEYBOARD',
     shortTitle: 'HU TAO · KEYBOARD LAB',
     category: '3D PRODUCT CONFIGURATOR',
+    sign: 'KEYBOARD',
+    titleLines: ['FRAGRANCE IN THAW:', 'HU TAO KEYBOARD'],
     description: 'An interactive 3D keyboard with procedural geometry, exploded anatomy, RGB lighting, and a configurator.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
     liveUrl: 'https://keyboard-rosy-nine.vercel.app/',
@@ -109,6 +125,8 @@ export const projects: Project[] = [
     title: 'SQL ACADEMY',
     shortTitle: 'SQL ACADEMY',
     category: 'INTERACTIVE LEARNING',
+    sign: 'SQL',
+    titleLines: ['SQL', 'ACADEMY'],
     description: 'A gamified SQL curriculum with browser-based query execution, interactive exercises, and quizzes.',
     technologies: ['React', 'TypeScript', 'Vite', 'sql.js', 'Framer Motion'],
     liveUrl: 'https://query-game-sandy.vercel.app/',
@@ -123,6 +141,8 @@ export const projects: Project[] = [
     title: 'HU TAO CAROUSEL LAB',
     shortTitle: 'HU TAO · CAROUSEL LAB',
     category: 'MOTION EXPERIMENTS',
+    sign: 'CAROUSEL',
+    titleLines: ['HU TAO', 'CAROUSEL LAB'],
     description: 'A collection of 3D carousel concepts, coverflow, cube rotation, orbit, helix, and interactive motion experiments.',
     technologies: ['HTML', 'CSS', 'Vanilla JavaScript'],
     liveUrl: 'https://carousel-xi-eight.vercel.app/',
